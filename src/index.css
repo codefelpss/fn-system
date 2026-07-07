@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Grafite/Ardósia — texto e elementos escuros (como veio escuro do mármore) */
+    --foreground: 220 10% 15%;
+    --background: 36 25% 97%; /* branco-marfim, como mármore Carrara */
+
+    /* Dourado envelhecido — cor de destaque/CTA (veio de ouro no mármore) */
+    --primary: 38 45% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Grafite/chumbo — sidebar, headers, textos de apoio */
+    --secondary: 220 10% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Bege travertino — fundos suaves, hovers */
+    --accent: 32 25% 90%;
+    --accent-foreground: 220 10% 20%;
+
+    --muted: 36 20% 94%;
+    --muted-foreground: 220 8% 40%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 10% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 10% 15%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 150 45% 32%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 80% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 205 60% 45%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 32 15% 85%;
+    --input: 32 15% 90%;
+    --ring: 38 45% 45%;
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 12% 14%; /* grafite escuro, como uma bancada de mármore preto */
+    --sidebar-foreground: 36 20% 90%;
+    --sidebar-primary: 38 45% 45%;
+    --sidebar-primary-foreground: 220 12% 14%;
+    --sidebar-accent: 220 10% 22%;
+    --sidebar-accent-foreground: 36 20% 95%;
+    --sidebar-border: 220 10% 24%;
+    --sidebar-ring: 38 45% 45%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(38, 45%, 45%) 0%, hsl(32, 40%, 55%) 100%);
+    --gradient-subtle: linear-gradient(135deg, hsl(36, 20%, 94%) 0%, hsl(0, 0%, 100%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(36, 25%, 98%) 100%);
+
+    --shadow-card: 0 0 0 1px hsl(32, 15%, 85%), 0 2px 6px hsl(220, 20%, 15%, 0.06);
+    --shadow-md: 0 4px 10px -2px hsl(220, 20%, 15%, 0.1);
+    --shadow-gold: 0 4px 14px 0 hsl(38, 45%, 45%, 0.25);
+  }
+
+  .dark {
+    --foreground: 36 20% 92%;
+    --background: 220 14% 10%;
+
+    --primary: 38 55% 55%;
+    --primary-foreground: 220 14% 10%;
+
+    --secondary: 220 10% 20%;
+    --secondary-foreground: 36 20% 92%;
+
+    --accent: 220 10% 22%;
+    --accent-foreground: 36 20% 92%;
+
+    --muted: 220 10% 18%;
+    --muted-foreground: 36 10% 65%;
+
+    --card: 220 13% 13%;
+    --card-foreground: 36 20% 92%;
+    --popover: 220 13% 13%;
+    --popover-foreground: 36 20% 92%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 150 40% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 75% 55%;
+    --warning-foreground: 220 14% 10%;
+    --info: 205 55% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 10% 24%;
+    --input: 220 10% 22%;
+    --ring: 38 55% 55%;
+
+    --sidebar-background: 220 16% 8%;
+    --sidebar-foreground: 36 20% 88%;
+    --sidebar-primary: 38 55% 55%;
+    --sidebar-primary-foreground: 220 16% 8%;
+    --sidebar-accent: 220 10% 16%;
+    --sidebar-accent-foreground: 36 20% 92%;
+    --sidebar-border: 220 10% 18%;
+    --sidebar-ring: 38 55% 55%;
+
+    --shadow-card: 0 0 0 1px hsl(220, 10%, 24%), 0 2px 6px hsl(0, 0%, 0%, 0.3);
+    --shadow-md: 0 4px 10px -2px hsl(0, 0%, 0%, 0.35);
+    --shadow-gold: 0 4px 14px 0 hsl(38, 55%, 55%, 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    @apply bg-card border border-border rounded-lg transition-shadow duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-gold);
+    @apply border-primary/40;
+  }
+
+  .divider-gold {
+    @apply border-t border-primary/30;
+  }
+}
